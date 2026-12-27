@@ -20,23 +20,32 @@ body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #252525; ba
 .tool { height: 29px; min-width: 30px; padding: 0 7px; background: white; border: 1px solid transparent; border-radius: 3px; cursor: pointer; color: #333; }
 .tool:hover, .large-tool:hover { background: #edf4fb; border-color: #c8dbee; }
 .tool.active { background: #dceafa; border-color: #9bbfe2; }
-.large-tool { height: 65px; min-width: 54px; border: 1px solid transparent; background: white; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.large-tool { min-height: 65px; min-width: 64px; border: 1px solid transparent; background: white; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 5px 8px; }
 .large-tool span { font-size: 11px; }
-.hint { color: #777; max-width: 330px; line-height: 1.5; }
+.hint { color: #777; max-width: 360px; line-height: 1.5; }
+.layout-info { align-items: flex-start; }
+.layout-info span { color: #666; }
 .workspace { flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center; padding: 16px 24px 40px; gap: 8px; }
 .ruler { width: 794px; max-width: 100%; height: 22px; background: #fafafa; border: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; color: #888; font-size: 10px; }
 .paper-wrap { width: 794px; max-width: 100%; display: flex; justify-content: center; }
-.paper { width: 794px; min-height: 1123px; background: #fff; box-shadow: 0 2px 12px #00000014; padding: 96px 90px; }
-.page-content { min-height: 900px; outline: none; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.35; color: #111; }
+.paper { width: 794px; min-height: 1123px; background: #fff; box-shadow: 0 2px 12px #00000014; padding: 75px 56px 75px 113px; }
+.page-content { min-height: 973px; outline: none; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #111; }
 .page-content p { margin: 0 0 10px; }
 .page-content h1 { font-size: 20pt; margin: 0 0 18px; }
 .page-content h2 { font-size: 16pt; }
 .page-content ul, .page-content ol { padding-left: 28px; }
-.statusbar { height: 26px; background: #2868b2; color: white; display: flex; align-items: center; gap: 24px; padding: 0 14px; font-size: 11px; }
+.page-content table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 10px 0; overflow: hidden; }
+.page-content td, .page-content th { border: 1px solid #333; padding: 6px 8px; min-width: 1em; vertical-align: top; }
+.page-content th { background: #f0f0f0; font-weight: bold; }
+.page-content .selectedCell:after { background: #cce5ff; content: ""; inset: 0; pointer-events: none; position: absolute; z-index: 2; }
+.statusbar { min-height: 26px; background: #2868b2; color: white; display: flex; align-items: center; gap: 18px; padding: 0 14px; font-size: 11px; }
+.notice { opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .zoom { margin-left: auto; }
 @media (max-width: 700px) {
   .ribbon { min-height: 100px; }
   .paper { padding: 50px 35px; }
   .workspace { padding: 12px; }
   .doc-title { display: none; }
+  .statusbar { gap: 8px; }
+  .notice { display: none; }
 }
